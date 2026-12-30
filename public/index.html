@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content Spin</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="wheel-wrap" id="wheel-wrap">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="560" height="560"></canvas>
+        <div class="hub"></div>
+      </div>
+      <div class="side">
+        <div id="today"></div>
+        <button id="spin" type="button">Spin</button>
+        <p id="hint" class="hint"></p>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section>
+        <div class="toolbar">
+          <h2>Spin ideas <span class="count" id="n-pending"></span></h2>
+          <button id="add" type="button">+ New idea</button>
+        </div>
+        <ul id="pending" class="list drop" data-list="spin"></ul>
+      </section>
+
+      <section>
+        <div class="toolbar">
+          <h2>TODOs <span class="count" id="n-todo"></span></h2>
+          <button id="add-todo" type="button">+ New TODO</button>
+        </div>
+        <ul id="todos" class="list drop" data-list="todo"></ul>
+      </section>
+    </div>
+
+    <section>
+      <div class="toolbar"><h2>Completed <span class="count" id="n-done"></span></h2></div>
+      <ul id="done" class="list"></ul>
+    </section>
+
+    <div class="backup">
+      <button id="export" type="button" class="sm ghost">Export</button>
+      <button id="import" type="button" class="sm ghost">Import</button>
+      <input type="file" id="import-file" accept=".json,application/json" hidden>
+    </div>
+  </main>
+
+  <dialog id="dlg">
+    <form id="dlg-form">
+      <h2 id="dlg-title"></h2>
+      <div class="field">
+        <label class="field-label" for="d-text">Idea</label>
+        <input type="text" id="d-text" placeholder="e.g. Time-lapse of a dragon piece" required>
+      </div>
+      <div class="dlg-actions">
+        <button type="button" class="ghost" id="dlg-cancel">Close</button>
+        <button type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
