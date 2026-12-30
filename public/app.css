@@ -23,13 +23,13 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 /* hero */
 .hero { display: flex; gap: 2rem; align-items: center; justify-content: center; flex-wrap: wrap; }
-.wheel-wrap { position: relative; width: min(100%, 340px); aspect-ratio: 1; }
+.wheel-wrap { position: relative; width: min(60%, 210px); aspect-ratio: 1; }
 #wheel { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--surface); transition: transform 5s cubic-bezier(0.12, 0.7, 0.1, 1); }
 .wheel-wrap.locked #wheel { opacity: 0.8; }
 .pointer { position: absolute; top: -14px; left: 50%; width: 0; height: 0; transform: translateX(-50%); z-index: 2; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 30px solid var(--ink); }
 .hub { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; transform: translate(-50%,-50%); background: var(--surface); border: 3px solid var(--ink); border-radius: 50%; }
 .side { flex: 1; min-width: 300px; max-width: 900px; display: grid; gap: 1rem; }
-#spin { font-size: 1.4rem; padding: 0.8rem 1rem; background: var(--yellow); }
+.wheel-wrap.can-spin { cursor: pointer; }
 .hint { color: var(--slate); font-size: 0.9rem; }
 
 .today { background: var(--yellow); border: 2px solid var(--ink); border-radius: 8px; box-shadow: var(--shadow); padding: 1rem; display: grid; gap: 0.75rem; }
@@ -58,9 +58,40 @@ dialog h2 { margin-bottom: 1rem; }
 input[type=text] { font: inherit; padding: 0.5rem 0.7rem; border: 1px solid var(--ink); border-radius: 6px; }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
 
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 2rem; align-items: start; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 2rem; align-items: start; }
 .drop { min-height: 4rem; padding: 0.25rem; margin: -0.25rem; border-radius: 10px; }
 .drop.over { outline: 2px dashed var(--ink); background: rgba(255,144,232,0.2); }
 .list li[draggable="true"] { cursor: grab; }
 .list li.dragging { opacity: 0.4; }
 .backup { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+/* about */
+main { position: relative; padding-top: 1.25rem; }
+.side { padding-right: 3.5rem; } /* clear of the info button */
+#info { position: absolute; top: 1rem; right: 1.5rem; width: 2.25rem; height: 2.25rem; padding: 0; border-radius: 50%; font-weight: 800; }
+#about h2 { margin-bottom: 0; }
+.by { color: var(--slate); font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; }
+.quote { margin-bottom: 1.25rem; }
+
+/* carnival stage */
+[hidden] { display: none !important; }
+.wheel-wrap { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+#stage-bg { position: fixed; inset: 0; z-index: 10; background: radial-gradient(circle, rgba(60,20,80,0.7), rgba(0,0,0,0.92) 75%); animation: fade 0.4s; }
+.wheel-wrap.staged { z-index: 11; }
+.wheel-wrap.staged #wheel { opacity: 1; box-shadow: 0 0 60px rgba(255,201,0,0.55), 0 30px 50px rgba(0,0,0,0.7); }
+.wheel-wrap.staged .pointer { border-top-color: var(--red); filter: drop-shadow(0 3px 2px rgba(0,0,0,0.5)); }
+.wheel-wrap.staged::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 9px dotted var(--yellow); animation: bulbs 0.5s steps(1) infinite; }
+#winner { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 1.5rem; }
+#winner-card { width: min(100%, 440px); text-align: center; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--ink); padding: 1.5rem; display: grid; gap: 1rem; justify-items: center; animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+#winner-card .label { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase; }
+#winner-text { font-size: 2rem; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+#winner-ok { background: var(--surface); font-size: 1.1rem; }
+.confetti { position: fixed; top: -14px; width: 9px; height: 14px; border: 1px solid var(--ink); z-index: 13; pointer-events: none; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+@keyframes bulbs { 50% { border-color: #FF90E8; } }
+@media (prefers-reduced-motion: reduce) { .wheel-wrap { transition: none; } .wheel-wrap.staged::before, #winner-card { animation: none; } }
+#today:empty { display: none; }
+body.can-pick #today:empty { display: grid; place-items: center; min-height: 7rem; border: 2px dashed var(--ink); border-radius: 8px; font-weight: 700; }
+body.can-pick #today:empty::before { content: "Drop here to do it today"; pointer-events: none; }
+#today.over { outline: 3px dashed var(--ink); outline-offset: 4px; background: rgba(255,144,232,0.2); border-radius: 8px; }

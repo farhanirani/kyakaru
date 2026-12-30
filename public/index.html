@@ -1,69 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Content Spin</title>
-  <link rel="stylesheet" href="app.css">
-</head>
-<body>
-  <main>
-    <section class="hero">
-      <div class="wheel-wrap" id="wheel-wrap">
-        <div class="pointer"></div>
-        <canvas id="wheel" width="560" height="560"></canvas>
-        <div class="hub"></div>
-      </div>
-      <div class="side">
-        <div id="today"></div>
-        <button id="spin" type="button">Spin</button>
-        <p id="hint" class="hint"></p>
-      </div>
-    </section>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kya Karu, by fiki.tv</title>
+    <link rel="stylesheet" href="app.css" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E %3Cg stroke=%22%23000%22 stroke-width=%222.5%22 stroke-linejoin=%22round%22%3E %3Cpath fill=%22%23FF90E8%22 d=%22M32 35V8a27 27 0 0 1 23.4 13.5z%22/%3E %3Cpath fill=%22%23FFC900%22 d=%22M32 35l23.4-13.5a27 27 0 0 1 0 27z%22/%3E %3Cpath fill=%22%235ED3C5%22 d=%22M32 35l23.4 13.5A27 27 0 0 1 32 62z%22/%3E %3Cpath fill=%22%239DB8FF%22 d=%22M32 35v27A27 27 0 0 1 8.6 48.500z%22/%3E %3Cpath fill=%22%23FF9F5A%22 d=%22M32 35L8.600 48.500a27 27 0 0 1 0-27z%22/%3E %3Cpath fill=%22%23C9A7FF%22 d=%22M32 35L8.600 21.500A27 27 0 0 1 32 8z%22/%3E %3Ccircle cx=%2232%22 cy=%2235%22 r=%226%22 fill=%22%23fff%22/%3E %3Cpath fill=%22%23000%22 d=%22M24 2h16l-8 14z%22/%3E %3C/g%3E %3C/svg%3E" />
+  </head>
+  <body>
+    <main>
+      <button id="info" type="button" class="ghost" aria-label="About">i</button>
 
-    <div class="cols">
-      <section>
-        <div class="toolbar">
-          <h2>Spin ideas <span class="count" id="n-pending"></span></h2>
-          <button id="add" type="button">+ New idea</button>
+      <section class="hero">
+        <div class="wheel-wrap" id="wheel-wrap" role="button" tabindex="0" aria-label="Spin the wheel">
+          <div class="pointer"></div>
+          <canvas id="wheel" width="1120" height="1120"></canvas>
+          <div class="hub"></div>
         </div>
-        <ul id="pending" class="list drop" data-list="spin"></ul>
+        <div class="side">
+          <div id="today"></div>
+          <p id="hint" class="hint"></p>
+        </div>
       </section>
 
+      <div class="cols">
+        <section>
+          <div class="toolbar">
+            <h2>Spin ideas <span class="count" id="n-pending"></span></h2>
+            <button id="add" type="button">+ New idea</button>
+          </div>
+          <ul id="pending" class="list drop" data-list="spin"></ul>
+        </section>
+
+        <section>
+          <div class="toolbar">
+            <h2>TODOs <span class="count" id="n-todo"></span></h2>
+            <button id="add-todo" type="button">+ New TODO</button>
+          </div>
+          <ul id="todos" class="list drop" data-list="todo"></ul>
+        </section>
+      </div>
+
       <section>
         <div class="toolbar">
-          <h2>TODOs <span class="count" id="n-todo"></span></h2>
-          <button id="add-todo" type="button">+ New TODO</button>
+          <h2>Completed <span class="count" id="n-done"></span></h2>
         </div>
-        <ul id="todos" class="list drop" data-list="todo"></ul>
+        <ul id="done" class="list"></ul>
       </section>
-    </div>
 
-    <section>
-      <div class="toolbar"><h2>Completed <span class="count" id="n-done"></span></h2></div>
-      <ul id="done" class="list"></ul>
-    </section>
-
-    <div class="backup">
-      <button id="export" type="button" class="sm ghost">Export</button>
-      <button id="import" type="button" class="sm ghost">Import</button>
-      <input type="file" id="import-file" accept=".json,application/json" hidden>
-    </div>
-  </main>
-
-  <dialog id="dlg">
-    <form id="dlg-form">
-      <h2 id="dlg-title"></h2>
-      <div class="field">
-        <label class="field-label" for="d-text">Idea</label>
-        <input type="text" id="d-text" placeholder="e.g. Time-lapse of a dragon piece" required>
+      <div class="backup">
+        <button id="export" type="button" class="sm ghost">Export</button>
+        <button id="import" type="button" class="sm ghost">Import</button>
+        <input type="file" id="import-file" accept=".json,application/json" hidden />
       </div>
-      <div class="dlg-actions">
-        <button type="button" class="ghost" id="dlg-cancel">Close</button>
-        <button type="submit">Save</button>
+    </main>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Kya Karu</h2>
+      <p class="by">by fiki.tv</p>
+      <p class="quote">
+        helps you choose what to do. doing it is up to you. do you have what it takes? if yes then awesome. if not,
+        then still just do it. you'll find the meaning in life by doing something, and as time progresses keep doing
+        shit that you find joy in doing. money might come, it might not. but surely your soul will be rich.
+      </p>
+      <div class="dlg-actions"><button type="button" id="about-close">Close</button></div>
+    </dialog>
+
+    <dialog id="dlg">
+      <form id="dlg-form">
+        <h2 id="dlg-title"></h2>
+        <div class="field">
+          <label class="field-label" for="d-text">Idea</label>
+          <input type="text" id="d-text" placeholder="e.g. Time-lapse of a dragon piece" required />
+        </div>
+        <div class="dlg-actions">
+          <button type="button" class="ghost" id="dlg-cancel">Close</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="stage-bg" hidden></div>
+    <div id="winner" role="dialog" aria-modal="true" aria-labelledby="winner-text" hidden>
+      <div id="winner-card">
+        <div class="label">You got</div>
+        <div id="winner-text"></div>
+        <button type="button" id="winner-ok">Let's do it!</button>
       </div>
-    </form>
-  </dialog>
-  <script src="app.js"></script>
-</body>
+    </div>
+    <script src="app.js"></script>
+  </body>
 </html>
