@@ -23,9 +23,9 @@ button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
 /* hero */
 .hero { display: flex; gap: 2rem; align-items: center; justify-content: center; flex-wrap: wrap; }
-.wheel-wrap { position: relative; width: min(60%, 210px); aspect-ratio: 1; }
-#wheel { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--ink); box-shadow: var(--shadow); background: var(--surface); transition: transform 5s cubic-bezier(0.12, 0.7, 0.1, 1); }
-.wheel-wrap.locked #wheel { opacity: 0.8; }
+.wheel-wrap { position: relative; width: min(60%, 210px); aspect-ratio: 1; border-radius: 50%; box-shadow: var(--shadow); }
+#wheel { display: block; width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--ink); background: var(--surface); transition: transform 5s cubic-bezier(0.12, 0.7, 0.1, 1); }
+
 .pointer { position: absolute; top: -14px; left: 50%; width: 0; height: 0; transform: translateX(-50%); z-index: 2; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 30px solid var(--ink); }
 .hub { position: absolute; top: 50%; left: 50%; width: 36px; height: 36px; transform: translate(-50%,-50%); background: var(--surface); border: 3px solid var(--ink); border-radius: 50%; }
 .side { flex: 1; min-width: 300px; max-width: 900px; display: grid; gap: 1rem; }
@@ -78,7 +78,8 @@ main { position: relative; padding-top: 1.25rem; }
 .wheel-wrap { transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
 #stage-bg { position: fixed; inset: 0; z-index: 10; background: radial-gradient(circle, rgba(60,20,80,0.7), rgba(0,0,0,0.92) 75%); animation: fade 0.4s; }
 .wheel-wrap.staged { z-index: 11; }
-.wheel-wrap.staged #wheel { opacity: 1; box-shadow: 0 0 60px rgba(255,201,0,0.55), 0 30px 50px rgba(0,0,0,0.7); }
+
+.wheel-wrap.staged { box-shadow: 0 0 60px rgba(255,201,0,0.55), 0 30px 50px rgba(0,0,0,0.7); } /* on the wrapper: a shadow on the canvas would rotate with it */
 .wheel-wrap.staged .pointer { border-top-color: var(--red); filter: drop-shadow(0 3px 2px rgba(0,0,0,0.5)); }
 .wheel-wrap.staged::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 9px dotted var(--yellow); animation: bulbs 0.5s steps(1) infinite; }
 #winner { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 1.5rem; }
@@ -95,3 +96,11 @@ main { position: relative; padding-top: 1.25rem; }
 body.can-pick #today:empty { display: grid; place-items: center; min-height: 7rem; border: 2px dashed var(--ink); border-radius: 8px; font-weight: 700; }
 body.can-pick #today:empty::before { content: "Drop here to do it today"; pointer-events: none; }
 #today.over { outline: 3px dashed var(--ink); outline-offset: 4px; background: rgba(255,144,232,0.2); border-radius: 8px; }
+
+/* spin button */
+#spin { justify-self: start; font-size: 1.35rem; font-weight: 800; padding: 0.85rem 2.25rem; background: var(--yellow); border: 2px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow); }
+#spin:not(:disabled) { animation: nudge 3s ease-in-out infinite; }
+#spin:hover:not(:disabled) { animation: none; background: var(--pink); transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+#spin:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+@keyframes nudge { 0%, 78%, 100% { transform: none; } 82% { transform: rotate(-3deg) scale(1.05); } 88% { transform: rotate(3deg) scale(1.05); } 94% { transform: rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { #spin:not(:disabled) { animation: none; } }

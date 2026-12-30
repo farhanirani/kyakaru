@@ -116,7 +116,7 @@ function drawWheel() {
       a1 = a0 + seg;
     ctx.beginPath();
     ctx.moveTo(R, R);
-    ctx.arc(R, R, R - 2, a0, a1);
+    ctx.arc(R, R, R, a0, a1);
     ctx.closePath();
     ctx.globalAlpha = c && c !== idea ? 0.35 : 1; // dim the losers, keep their colours
     ctx.fillStyle = idea.color;
@@ -210,7 +210,7 @@ function click() {
   o.stop(audio.currentTime + 0.05);
 }
 
-// flick the pointer (with a click) each time a peg passes under it
+// click each time a peg passes under the pointer
 function tick(n) {
   const peg = 360 / (n * Math.ceil(12 / n));
   let last = null;
@@ -220,9 +220,6 @@ function tick(n) {
     const at = Math.floor(((Math.atan2(m.b, m.a) * 180) / Math.PI + 360) / peg);
     if (last !== null && at !== last) {
       click();
-      document
-        .querySelector(".pointer")
-        .animate([{ transform: "translateX(-50%) rotate(-22deg)" }, { transform: "translateX(-50%)" }], 110);
     }
     last = at;
     requestAnimationFrame(frame);
@@ -272,10 +269,11 @@ function render() {
   const canSpin = !spinning && !c && p.length > 0;
   $("wheel-wrap").classList.toggle("can-spin", canSpin);
   $("wheel-wrap").setAttribute("aria-disabled", !canSpin);
+  $("spin").disabled = !canSpin;
   $("hint").textContent = c
     ? "Wheel is locked until you finish this one or give up on it."
     : p.length
-      ? "Click the wheel to spin."
+      ? "Or click the wheel."
       : "Add an idea below to get started.";
   $("n-pending").textContent = `(${p.length})`;
   $("n-done").textContent = `(${done.length})`;
@@ -352,6 +350,7 @@ $("info").onclick = () => $("about").showModal();
 $("about-close").onclick = () => $("about").close();
 $("add").onclick = () => openDlg(null, "spin");
 $("add-todo").onclick = () => openDlg(null, "todo");
+$("spin").onclick = spin;
 $("wheel-wrap").onclick = spin;
 $("wheel-wrap").onkeydown = (e) => {
   if (e.key !== "Enter" && e.key !== " ") return;
